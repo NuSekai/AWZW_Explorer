@@ -1,0 +1,8 @@
+/* Thin terminal scrollbars, including nested panels and embedded editor surfaces. */
+*{scrollbar-width:thin;scrollbar-color:#38404c #07070a}
+*::-webkit-scrollbar{width:6px;height:6px}
+*::-webkit-scrollbar-track{background:#07070a}
+*::-webkit-scrollbar-thumb{background:#38404c;border:1px solid #07070a;border-radius:1px;min-height:24px;background-clip:padding-box}
+*::-webkit-scrollbar-thumb:hover{background:#62736f}
+*::-webkit-scrollbar-corner{background:#07070a}
+@media(forced-colors:active){*{scrollbar-color:auto}}

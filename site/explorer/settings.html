@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>AWZF · Settings</title>
+<link rel="icon" href="../assets/images/logo.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Silkscreen&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="spectral.css?v=20261210-about">
+<style>
+.wrap{padding:var(--s5) var(--s5) 60px;max-width:880px}
+.head h1{margin:6px 0 0;font:clamp(24px,3vw,36px)/1.05 var(--pixel);letter-spacing:.02em;font-weight:400}
+.head p{margin:10px 0 var(--s5);color:var(--ink-2);line-height:1.6}
+.set{padding:18px;margin-bottom:var(--s4)}
+.set h2{margin:0 0 4px;font:16px/1.2 var(--pixel);letter-spacing:.03em;font-weight:400}
+.set p{margin:0 0 12px;color:var(--ink-2);line-height:1.6;font-size:12px}
+.set .now{color:var(--dim);font-size:11px;margin-top:10px}
+.choice{display:inline-flex;border:1px solid var(--line)}
+.choice button{padding:8px 16px;border:0;border-right:1px solid var(--line);background:none;color:var(--dim);font:11px var(--mono);letter-spacing:.12em;text-transform:uppercase;cursor:pointer}
+.choice button:last-child{border-right:0}
+.choice button[aria-pressed=true]{background:var(--phos);color:var(--void)}
+#sound-setting .sound-toggle{padding:8px 16px;font-size:11px;letter-spacing:.12em;text-transform:uppercase}
+#sound-setting .sound-toggle[aria-pressed=true]{color:var(--phos);border-color:#356f5b}
+.foot{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+</style>
+<link rel="stylesheet" href="navigation.css">
+<link rel="stylesheet" href="page-motion.css?v=1">
+<script src="page-motion.js?v=1"></script>
+<link rel="stylesheet" href="scrollbars.css?v=1">
+</head>
+<body data-explorer-page="settings">
+<header class="bar">
+  <a class="mark" href="https://awzfcto.fun/">AWZF<b>·</b>GENOME</a>
+  <nav aria-label="Explorer"><a href="index.html">Explorer</a></nav>
+  <span class="spacer"></span>
+</header>
+
+<main class="wrap">
+  <section class="head">
+    <span class="t-label">Settings</span>
+    <h1>How the explorer behaves.</h1>
+    <p>These are kept in this browser only and apply to every explorer page.</p>
+  </section>
+
+  <section class="set box brk4" aria-labelledby="h-motion">
+    <h2 id="h-motion">Motion</h2>
+    <p>Animation across the explorer's views and transitions. <b>Auto</b> follows your system's reduce-motion setting.</p>
+    <div class="choice" id="motion" role="group" aria-label="Motion"><button data-v="auto">Auto</button><button data-v="on">On</button><button data-v="off">Off</button></div>
+    <div class="now" id="motion-now"></div>
+  </section>
+
+  <section class="set box brk4" aria-labelledby="h-sound">
+    <h2 id="h-sound">Interface sound</h2>
+    <p>Short synthesized clicks when you change views or select a locus. They are not made from the genome.</p>
+    <div id="sound-setting"></div>
+    <div class="now">Off until you switch it on. Turning it on plays a short test tone.</div>
+  </section>
+
+  <div class="foot">
+    <a class="btn" id="back" href="index.html">← Back</a>
+    <button class="btn" id="reset">Reset to defaults</button>
+  </div>
+</main>
+
+<script src="genome-data.js"></script>
+<script src="core.js?v=20261210-about"></script>
+<script src="audio.js"></script>
+<script>
+(function () {
+  "use strict";
+  var A = window.AWZF, $ = function (id) { return document.getElementById(id); };
+  function paintMotion() {
+    var p = A.motionPref(), eff = A.reducedMotion() ? "off" : "on";
+    document.querySelectorAll("#motion button").forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.v === p)); });
+    $("motion-now").textContent = "Now: motion " + eff + (p === "auto" ? " (your system is set to " + (A.systemReduced() ? "reduce motion" : "full motion") + ")" : " (your choice)") + ".";
+  }
+  document.querySelectorAll("#motion button").forEach(function (b) {
+    b.onclick = function () {
+      try { if (b.dataset.v === "auto") localStorage.removeItem(A.MOTION_KEY); else localStorage.setItem(A.MOTION_KEY, b.dataset.v); } catch (e) {}
+      A.applyMotionClass(); paintMotion();
+    };
+  });
+  $("reset").onclick = function () {
+    try { localStorage.removeItem(A.MOTION_KEY); localStorage.setItem("awzf-sound", "off"); } catch (e) {}
+    location.reload();
+  };
+  // Back to the page the gear was clicked on (same folder only).
+  var from = new URLSearchParams(location.search).get("from");
+  if (from && /^[a-z0-9-]+\.html(#[\w=&%.-]*)?$/i.test(from)) $("back").href = from;
+  paintMotion();
+})();
+</script>
+<script src="navigation.js"></script>
+</body>
+</html>

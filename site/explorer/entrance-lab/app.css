@@ -1,0 +1,6 @@
+.dither-container{position:relative;width:100%;height:100%;overflow:hidden}.dither-canvas{position:absolute;inset:0;display:block;width:100%;height:100%}.pixel-blast-container{position:relative;width:100%;height:100%;overflow:hidden}.pixel-blast-canvas{position:absolute;inset:0;display:block;width:100%;height:100%}
+
+.entrance-settings{display:none!important}
+.effect{background:#000!important}
+.lab,.stage{background:#000!important}
+.dither-container,.pixel-blast-container,canvas{background:#000!important}
